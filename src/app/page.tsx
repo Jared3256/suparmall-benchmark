@@ -193,7 +193,7 @@ export default function Home() {
             {section === 'opportunities' && <MyOpportunities reloadKey={reloadKey} onContractAwarded={bump} />}
             {section === 'contracts' && <Contracts reloadKey={reloadKey} onChanged={bump} />}
             {section === 'bids' && <MyBids reloadKey={reloadKey} onNavigate={navigate} onChanged={bump} />}
-            {section === 'invites' && <Invites onNavigate={navigate} onChanged={bump} />}
+            {section === 'invites' && <Invites reloadKey={reloadKey} onNavigate={navigate} onChanged={bump} />}
             {section === 'disputes' && <DisputeCenter reloadKey={reloadKey} onChanged={bump} />}
           </ViewBoundary>
         </main>

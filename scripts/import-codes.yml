@@ -1,10 +1,16 @@
 name: Import Suparmall codebase
-<arg_value><b88a6f17># One-shot import: the runner downloads the codes bundle (codes + .env +
+
+# One-shot import: the runner downloads the codes bundle (codes + .env +
 # scripts — no images/screens/docs/audits), unpacks it over the tree and
 # pushes ONE import commit. Re-pushing this file with a fresh bundle URL
 # re-imports; every other push on main is filtered out by the path filter.
 # When the bundle link expires the run is a no-op (the codes are already
 # in the tree), so old commits never fail CI.
+#
+# NOTE: this file under scripts/ is a synced copy of the LIVE workflow at
+# .github/workflows/import-codes.yml. GitHub only executes workflows from
+# .github/workflows/ — create that file (same content) to trigger the
+# import. The import run itself re-syncs this copy (cp step below).
 
 on:
   push:
@@ -29,7 +35,7 @@ jobs:
 
       - name: Download codes bundle
         run: |
-          if ! curl -fsSL "https://tmpfiles.org/dl/1796208119.abb1c67339c15ed7/wnA3ui0iffGE/suparmall-codes.tar.gz" -o /tmp/codes.tar.gz; then
+          if ! curl -fsSL "https://tmpfiles.org/dl/1796237085.625a9bca30b7e8ed/wuANuSzkB8te/suparmall-codes.tar.gz" -o /tmp/codes.tar.gz; then
             if [ -f src/lib/types.ts ]; then
               echo "Bundle expired, but codes are already imported. Nothing to do."
               exit 0
@@ -37,7 +43,7 @@ jobs:
             echo "Bundle link is no longer available and codes are missing."
             exit 1
           fi
-          echo "b31bf5ec575a823d31a2400f85fb737772826229817d609db51611bfbee6bcba  /tmp/codes.tar.gz" | sha256sum -c -
+          echo "bf4b3155c20973d83e783594769065ba7fe7be098f78f62ca0113631e43fad7d  /tmp/codes.tar.gz" | sha256sum -c -
 
       - name: Extract into repository tree
         run: |
@@ -59,5 +65,5 @@ jobs:
           # .env is tracked on purpose (owner's instruction) — force-add so
           # no ignore pattern can ever drop it from the import.
           git add -f .env
-          git commit -m "Add Suparmall codebase (codes + .env + scripts; no images/screens/docs/audits)"
+          git commit -m "Import Suparmall codebase: freelancer & job details pages, hire/apply flows, .env + scripts (no images/screens/docs/audits)"
           git push origin HEAD:main

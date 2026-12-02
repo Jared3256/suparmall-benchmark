@@ -1,0 +1,273 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/*
+ * SupaMall brand palette — two ramps:
+ *  brand (brown, primary): #fcf1e9 #f6d4bc #f0b78f #ea9a62 #e37e35 #ca641c #9d4e15 #70380f #432109 #160b03
+ *  leaf  (green, secondary/success): #eef9eb #cdedc4 #ace29d #8bd675 #6aca4e #50b135 #3e8a29 #2c621d #1b3b12 #091406
+ */
+@theme {
+  --color-brand-50: #fcf1e9;
+  --color-brand-100: #f6d4bc;
+  --color-brand-200: #f0b78f;
+  --color-brand-300: #ea9a62;
+  --color-brand-400: #e37e35;
+  --color-brand-500: #ca641c;
+  --color-brand-600: #9d4e15;
+  --color-brand-700: #70380f;
+  --color-brand-800: #432109;
+  --color-brand-900: #160b03;
+
+  --color-leaf-50: #eef9eb;
+  --color-leaf-100: #cdedc4;
+  --color-leaf-200: #ace29d;
+  --color-leaf-300: #8bd675;
+  --color-leaf-400: #6aca4e;
+  --color-leaf-500: #50b135;
+  --color-leaf-600: #3e8a29;
+  --color-leaf-700: #2c621d;
+  --color-leaf-800: #1b3b12;
+  --color-leaf-900: #091406;
+
+  /*
+   * chili — semantic danger ramp, a red-shifted sibling of the brown brand ramp.
+   * Same warmth and chroma family so alerts harmonise with the brand canvas
+   * instead of the cold default rose/red.
+   */
+  --color-chili-50: #fef4f0;
+  --color-chili-100: #fbe3d8;
+  --color-chili-200: #f6c1ab;
+  --color-chili-300: #ef9a7c;
+  --color-chili-400: #e4714e;
+  --color-chili-500: #d24e28;
+  --color-chili-600: #b53c1a;
+  --color-chili-700: #8f2f15;
+  --color-chili-800: #68230f;
+  --color-chili-900: #3d1408;
+}
+
+:root {
+  --radius: 0.75rem;
+  /* Touch-and-feel v3 — WhatsApp-CRM reference: cool mint canvas, deep-green
+     chrome, soft green shadows. Warm brown recedes to a semantic accent only. */
+  --background: #f1f6ee;
+  --foreground: #12210d;
+  --card: #ffffff;
+  --card-foreground: #12210d;
+  --popover: #ffffff;
+  --popover-foreground: #12210d;
+  /* primary now rides the leaf ramp — buttons go green to match the chrome */
+  --primary: #3e8a29;
+  --primary-foreground: #ffffff;
+  --secondary: #cdedc4;
+  --secondary-foreground: #1b3b12;
+  --muted: #ecf3e9;
+  --muted-foreground: #55684f;
+  --accent: #eef9eb;
+  --accent-foreground: #1b3b12;
+  --destructive: #b53c1a;
+  --border: #dde8d8;
+  --input: #d3e1cf;
+  --ring: #3e8a29;
+  --chart-1: #3e8a29;
+  --chart-2: #ca641c;
+  --chart-3: #50b135;
+  --chart-4: #e37e35;
+  --chart-5: #2c621d;
+  --sidebar: #10230b;
+  --sidebar-foreground: #e7f2e2;
+  --sidebar-primary: #6aca4e;
+  --sidebar-primary-foreground: #0a1505;
+  --sidebar-accent: #1b3b12;
+  --sidebar-accent-foreground: #cdedc4;
+  --sidebar-border: rgba(205, 237, 196, 0.14);
+  --sidebar-ring: #6aca4e;
+}
+
+.dark {
+  --background: #091406;
+  --foreground: #f5f4f2;
+  --card: #132309;
+  --card-foreground: #f5f4f2;
+  --popover: #132309;
+  --popover-foreground: #f5f4f2;
+  --primary: #ea9a62;
+  --primary-foreground: #160b03;
+  --secondary: #1b3b12;
+  --secondary-foreground: #cdedc4;
+  --muted: #16240f;
+  --muted-foreground: #cfd9c8;
+  --accent: #1b3b12;
+  --accent-foreground: #ace29d;
+  --destructive: #e4714e;
+  --border: rgba(246, 212, 188, 0.14);
+  --input: rgba(246, 212, 188, 0.18);
+  --ring: #6aca4e;
+  --chart-1: #6aca4e;
+  --chart-2: #ea9a62;
+  --chart-3: #50b135;
+  --chart-4: #cdedc4;
+  --chart-5: #e37e35;
+  --sidebar: #0d1a09;
+  --sidebar-foreground: #f5f4f2;
+  --sidebar-primary: #6aca4e;
+  --sidebar-primary-foreground: #091406;
+  --sidebar-accent: #1b3b12;
+  --sidebar-accent-foreground: #ace29d;
+  --sidebar-border: rgba(172, 226, 157, 0.14);
+  --sidebar-ring: #6aca4e;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ── Touch-and-feel v3 — WhatsApp-CRM reference surfaces ───────────────── */
+
+/* Deep-green chrome bar: the dark forest header/sidebar of the reference UI */
+.chrome-grad {
+  background: linear-gradient(180deg, #1d3d13 0%, #142d0c 100%);
+}
+
+/* WhatsApp-style chat wallpaper — pale mint scattered-dot weave */
+.wallpaper-dots {
+  background-color: #eaf4e6;
+  background-image:
+    radial-gradient(rgba(60, 122, 41, 0.10) 1.1px, transparent 1.1px),
+    radial-gradient(rgba(60, 122, 41, 0.06) 1.1px, transparent 1.1px);
+  background-size: 22px 22px, 22px 22px;
+  background-position: 0 0, 11px 11px;
+}
+
+/* Signature white card: rounded-2xl, hairline mint border, soft green shadow */
+.card-soft {
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  box-shadow:
+    0 1px 2px rgba(18, 44, 12, 0.04),
+    0 10px 28px -14px rgba(18, 44, 12, 0.14);
+}
+
+/* Bright action green — the vivid pill CTA of the reference UI */
+.action-green {
+  background: #58c02f;
+}
+.action-green:hover {
+  background: #46a524;
+}
+
+/* Outgoing chat bubble — the classic WhatsApp mint */
+.bubble-out {
+  background: #d7f7c8;
+}
+
+/* ── Motion — the reel's animated screen-to-screen feel ───────────────── */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.92); }
+  70% { transform: scale(1.015); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(36px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes bubble-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+.anim-rise { animation: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-pop { animation: pop-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-slide-in { animation: slide-in-right 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-bubble { animation: bubble-in 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ad-1 { animation-delay: 60ms; }
+.ad-2 { animation-delay: 120ms; }
+.ad-3 { animation-delay: 180ms; }
+.ad-4 { animation-delay: 240ms; }
+.ad-5 { animation-delay: 300ms; }
+.ad-6 { animation-delay: 360ms; }
+.typing-dot { animation: typing-bounce 1.1s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-rise, .anim-pop, .anim-slide-in, .anim-bubble, .typing-dot {
+    animation: none;
+  }
+}
+
+/* Slim custom scrollbar for long lists — cool stone to match the mint canvas */
+.scrollbar-slim {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(214 211 209) transparent;
+}
+.scrollbar-slim::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-slim::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-slim::-webkit-scrollbar-thumb {
+  background-color: rgb(214 211 209);
+  border-radius: 9999px;
+}
+.scrollbar-slim::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(168 162 158);
+}
+
+/* brand tokens v2 */

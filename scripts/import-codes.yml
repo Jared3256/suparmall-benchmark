@@ -1,0 +1,63 @@
+name: Import Suparmall codebase
+<arg_value><b88a6f17># One-shot import: the runner downloads the codes bundle (codes + .env +
+# scripts — no images/screens/docs/audits), unpacks it over the tree and
+# pushes ONE import commit. Re-pushing this file with a fresh bundle URL
+# re-imports; every other push on main is filtered out by the path filter.
+# When the bundle link expires the run is a no-op (the codes are already
+# in the tree), so old commits never fail CI.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-codes.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-codes
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download codes bundle
+        run: |
+          if ! curl -fsSL "https://tmpfiles.org/dl/1796208119.abb1c67339c15ed7/wnA3ui0iffGE/suparmall-codes.tar.gz" -o /tmp/codes.tar.gz; then
+            if [ -f src/lib/types.ts ]; then
+              echo "Bundle expired, but codes are already imported. Nothing to do."
+              exit 0
+            fi
+            echo "Bundle link is no longer available and codes are missing."
+            exit 1
+          fi
+          echo "b31bf5ec575a823d31a2400f85fb737772826229817d609db51611bfbee6bcba  /tmp/codes.tar.gz" | sha256sum -c -
+
+      - name: Extract into repository tree
+        run: |
+          mkdir -p /tmp/codes
+          tar -xzf /tmp/codes.tar.gz -C /tmp/codes
+          cp -a /tmp/codes/. .
+          # Keep the repo copy of this workflow (under scripts/) identical to the live one
+          cp .github/workflows/import-codes.yml scripts/import-codes.yml
+
+      - name: Commit and push
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "Jared3256"
+          git config user.email "81897637+Jared3256@users.noreply.github.com"
+          git add -A
+          # .env is tracked on purpose (owner's instruction) — force-add so
+          # no ignore pattern can ever drop it from the import.
+          git add -f .env
+          git commit -m "Add Suparmall codebase (codes + .env + scripts; no images/screens/docs/audits)"
+          git push origin HEAD:main

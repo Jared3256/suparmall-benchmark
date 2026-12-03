@@ -35,7 +35,7 @@ jobs:
 
       - name: Download codes bundle
         run: |
-          if ! curl -fsSL "https://tmpfiles.org/dl/1796237085.625a9bca30b7e8ed/wuANuSzkB8te/suparmall-codes.tar.gz" -o /tmp/codes.tar.gz; then
+          if ! curl -fsSL "https://tmpfiles.org/dl/1796276584.343d1ba8026cc38f/wsAcuo8vNjhA/suparmall-codes.tar.gz" -o /tmp/codes.tar.gz; then
             if [ -f src/lib/types.ts ]; then
               echo "Bundle expired, but codes are already imported. Nothing to do."
               exit 0
@@ -43,7 +43,7 @@ jobs:
             echo "Bundle link is no longer available and codes are missing."
             exit 1
           fi
-          echo "bf4b3155c20973d83e783594769065ba7fe7be098f78f62ca0113631e43fad7d  /tmp/codes.tar.gz" | sha256sum -c -
+          echo "d614baec155807d1b6f159f78f8743a83000a0fb52a39d03dfc943b6ba56189a  /tmp/codes.tar.gz" | sha256sum -c -
 
       - name: Extract into repository tree
         run: |
